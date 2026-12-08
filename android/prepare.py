@@ -26,13 +26,13 @@ def run(*args, **kwargs):
 
 
 def download(url, file, algorithm, expected):
+    print(f"Downloading: {url}", flush=True)
     if not file.exists():
         temporary = file.with_suffix(".part")
         urllib.request.urlretrieve(url, temporary)
         temporary.rename(file)
     if hashlib.new(algorithm, file.read_bytes()).digest() != expected:
         raise RuntimeError(f"Checksum mismatch: {file.name}")
-
 
 def needed(file):
     return re.findall(r"\(NEEDED\).*\[(.*?)\]", run("readelf", "-d", str(file)))
